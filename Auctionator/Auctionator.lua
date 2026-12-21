@@ -483,6 +483,11 @@ function Atr_OnLoad()
 	
 	kBagIDs[NUM_BAG_SLOTS+2] = KEYRING_CONTAINER;
 
+	-- сумка для реагентов (NOZDOR, 5-я ячейка сумки), если клиент её знает
+	if (IsReagentBagSupported and IsReagentBagSupported()) then
+		kBagIDs[#kBagIDs+1] = REAGENTBAG_CONTAINER;
+	end
+
 	AuctionatorLoaded = true;
 
 	SlashCmdList["Auctionator"] = Atr_SlashCmdFunction;
